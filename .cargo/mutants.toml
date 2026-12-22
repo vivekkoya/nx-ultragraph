@@ -1,0 +1,20 @@
+# Production parallel `cargo-mutants` configuration for nx-ultragraph verification crates.
+# Run locally across all CPU cores via: `make mutants-rust`
+# Run distributed shards in CI via: `make mutants-rust-shard SHARD=0/4`
+
+exclude_globs = [
+    "crates/unreliable_libc/**",
+    "crates/nx_ultragraph_py/build.rs",
+    "tests/simulation/src/bin/**",
+    "crates/hyper_static_stress/src/bin/**",
+    "crates/hyper_engine/src/antithesis_hooks.rs",
+]
+
+exclude_re = [
+    "fn fmt\\(",
+    "fn main\\(",
+    "impl Drop for",
+]
+
+timeout_multiplier = 3.0
+minimum_test_timeout = 30

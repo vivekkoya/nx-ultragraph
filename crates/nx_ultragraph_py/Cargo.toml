@@ -1,0 +1,27 @@
+[package]
+name = "nx_ultragraph_py"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[lib]
+name = "_core"
+crate-type = ["cdylib", "rlib"]
+doctest = false
+
+[features]
+default = []
+extension-module = ["pyo3/extension-module"]
+
+[dependencies]
+hyper_engine = { path = "../hyper_engine" }
+ultragraph = { workspace = true }
+pyo3 = { workspace = true }
+numpy = { workspace = true }
+parking_lot = { workspace = true }
+arc-swap = { workspace = true }
+
+[lints]
+workspace = true

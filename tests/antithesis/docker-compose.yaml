@@ -1,0 +1,27 @@
+services:
+  hyper-engine:
+    build:
+      context: ../..
+      dockerfile: tests/antithesis/Dockerfile.engine
+    container_name: hyper-engine
+    environment:
+      - RUST_LOG=info
+      - ANTITHESIS_OUTPUT_DIR=/tmp/antithesis
+    volumes:
+      - engine_nvme:/var/lib/hyper_ultragraph
+
+  workload-driver:
+    build:
+      context: ../..
+      dockerfile: tests/antithesis/Dockerfile.driver
+    container_name: workload-driver
+    depends_on:
+      - hyper-engine
+    environment:
+      - TARGET_DATA_DIR=/var/lib/hyper_ultragraph
+      - ITERATIONS=50000
+    volumes:
+      - engine_nvme:/var/lib/hyper_ultragraph
+
+volumes:
+  engine_nvme:

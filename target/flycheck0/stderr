@@ -1,0 +1,11 @@
+error: failed to load manifest for workspace member `/home/surikoya/Documents/nx-ultragraph-hyperscale-v32-new/nx-ultragraph-hyperscale/crates/hyper_engine`
+referenced by workspace at `/home/surikoya/Documents/nx-ultragraph-hyperscale-v32-new/nx-ultragraph-hyperscale/Cargo.toml`
+
+Caused by:
+  failed to parse manifest at `/home/surikoya/Documents/nx-ultragraph-hyperscale-v32-new/nx-ultragraph-hyperscale/crates/hyper_engine/Cargo.toml`
+
+Caused by:
+  error inheriting `authors` from workspace root manifest's `workspace.package.authors`
+
+Caused by:
+  `workspace.package.authors` was not defined

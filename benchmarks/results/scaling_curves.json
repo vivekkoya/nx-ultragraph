@@ -1,0 +1,72 @@
+[
+  {
+    "vertices": 50,
+    "edges": 193,
+    "convert_ms": 0.228,
+    "nx_topo_ms": 0.282,
+    "ug_topo_cold_ms": 0.252,
+    "ug_topo_warm_ms": 0.024,
+    "nx_dijkstra10_ms": 0.495,
+    "ug_dijkstra10_warm_ms": 0.068
+  },
+  {
+    "vertices": 100,
+    "edges": 391,
+    "convert_ms": 0.398,
+    "nx_topo_ms": 0.093,
+    "ug_topo_cold_ms": 0.431,
+    "ug_topo_warm_ms": 0.033,
+    "nx_dijkstra10_ms": 0.335,
+    "ug_dijkstra10_warm_ms": 0.096
+  },
+  {
+    "vertices": 250,
+    "edges": 983,
+    "convert_ms": 0.929,
+    "nx_topo_ms": 0.197,
+    "ug_topo_cold_ms": 1.006,
+    "ug_topo_warm_ms": 0.077,
+    "nx_dijkstra10_ms": 0.665,
+    "ug_dijkstra10_warm_ms": 0.237
+  },
+  {
+    "vertices": 500,
+    "edges": 1959,
+    "convert_ms": 2.054,
+    "nx_topo_ms": 0.403,
+    "ug_topo_cold_ms": 2.204,
+    "ug_topo_warm_ms": 0.15,
+    "nx_dijkstra10_ms": 1.103,
+    "ug_dijkstra10_warm_ms": 0.467
+  },
+  {
+    "vertices": 1000,
+    "edges": 4060,
+    "convert_ms": 4.28,
+    "nx_topo_ms": 0.779,
+    "ug_topo_cold_ms": 4.566,
+    "ug_topo_warm_ms": 0.286,
+    "nx_dijkstra10_ms": 1.943,
+    "ug_dijkstra10_warm_ms": 0.981
+  },
+  {
+    "vertices": 2500,
+    "edges": 9923,
+    "convert_ms": 11.877,
+    "nx_topo_ms": 2.002,
+    "ug_topo_cold_ms": 12.57,
+    "ug_topo_warm_ms": 0.693,
+    "nx_dijkstra10_ms": 4.788,
+    "ug_dijkstra10_warm_ms": 2.758
+  },
+  {
+    "vertices": 5000,
+    "edges": 19733,
+    "convert_ms": 24.774,
+    "nx_topo_ms": 3.708,
+    "ug_topo_cold_ms": 26.119,
+    "ug_topo_warm_ms": 1.345,
+    "nx_dijkstra10_ms": 4.276,
+    "ug_dijkstra10_warm_ms": 5.969
+  }
+]

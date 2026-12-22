@@ -1,0 +1,24 @@
+[package]
+name = "hyper_dst"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[features]
+default = ["dst"]
+dst = ["hyper_engine/dst"]
+
+[dependencies]
+hyper_engine = { path = "../../crates/hyper_engine" }
+hyper_jepsen = { path = "../../crates/hyper_jepsen" }
+ultragraph = { workspace = true }
+rand = { workspace = true }
+rand_chacha = { workspace = true }
+blake3 = { workspace = true }
+parking_lot = { workspace = true }
+libc = { workspace = true }
+
+[lints]
+workspace = true

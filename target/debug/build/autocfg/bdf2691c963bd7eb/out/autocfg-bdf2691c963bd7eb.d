@@ -1,0 +1,10 @@
+/home/surikoya/Documents/nx-ultragraph-hyperscale-v32-new/nx-ultragraph-hyperscale/target/debug/build/autocfg/bdf2691c963bd7eb/out/autocfg-bdf2691c963bd7eb.d: /home/surikoya/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/autocfg-1.5.2/src/lib.rs /home/surikoya/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/autocfg-1.5.2/src/error.rs /home/surikoya/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/autocfg-1.5.2/src/rustc.rs /home/surikoya/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/autocfg-1.5.2/src/version.rs
+
+/home/surikoya/Documents/nx-ultragraph-hyperscale-v32-new/nx-ultragraph-hyperscale/target/debug/build/autocfg/bdf2691c963bd7eb/out/libautocfg-bdf2691c963bd7eb.rlib: /home/surikoya/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/autocfg-1.5.2/src/lib.rs /home/surikoya/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/autocfg-1.5.2/src/error.rs /home/surikoya/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/autocfg-1.5.2/src/rustc.rs /home/surikoya/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/autocfg-1.5.2/src/version.rs
+
+/home/surikoya/Documents/nx-ultragraph-hyperscale-v32-new/nx-ultragraph-hyperscale/target/debug/build/autocfg/bdf2691c963bd7eb/out/libautocfg-bdf2691c963bd7eb.rmeta: /home/surikoya/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/autocfg-1.5.2/src/lib.rs /home/surikoya/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/autocfg-1.5.2/src/error.rs /home/surikoya/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/autocfg-1.5.2/src/rustc.rs /home/surikoya/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/autocfg-1.5.2/src/version.rs
+
+/home/surikoya/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/autocfg-1.5.2/src/lib.rs:
+/home/surikoya/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/autocfg-1.5.2/src/error.rs:
+/home/surikoya/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/autocfg-1.5.2/src/rustc.rs:
+/home/surikoya/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/autocfg-1.5.2/src/version.rs:

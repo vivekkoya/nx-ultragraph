@@ -1,0 +1,31 @@
+[package]
+name = "hyper_engine"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[features]
+default = []
+dst = []
+antithesis = ["dep:antithesis_sdk"]
+linux-io-uring = ["dep:io-uring"]
+
+[dependencies]
+
+ultragraph = { workspace = true }
+parking_lot = { workspace = true }
+arc-swap = { workspace = true }
+blake3 = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+antithesis_sdk = { workspace = true, optional = true }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+io-uring = { version = "0.7", optional = true }
+libc = { workspace = true}
+
+[lints]
+workspace = true

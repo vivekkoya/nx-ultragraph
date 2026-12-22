@@ -1,0 +1,1 @@
+{"rustc":11801783704926852642,"features":"","declared_features":"","target":0,"profile":0,"path":0,"deps":[[6148648227727942072,"build_script_build",false,13813835348997007674]],"local":[{"RerunIfChanged":{"output":"debug/build/nx_ultragraph_py/7e71bbeb1d325a4f/run/stdout","paths":["build.rs"]}}],"rustflags":["-D","warnings"],"config":0,"compile_kind":0}

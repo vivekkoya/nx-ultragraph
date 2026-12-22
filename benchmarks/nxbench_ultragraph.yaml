@@ -1,0 +1,66 @@
+# Standardized `nxbench` configuration for comparing:
+#   - networkx (vanilla Python)
+#   - parallel (nx-parallel / ParallelGraph)
+#   - ultragraph (nx-ultragraph Rust + Rayon)
+#
+# Usage:
+#   pip install nxbench nx-parallel
+#   nxbench --config benchmarks/nxbench_ultragraph.yaml benchmark run
+
+backends:
+  - networkx
+  - parallel
+  - ultragraph
+
+algorithms:
+  - name: "betweenness_centrality"
+    func: "networkx.betweenness_centrality"
+    params:
+      normalized: true
+    requires_directed: false
+    groups: ["centrality"]
+
+  - name: "betweenness_centrality_weighted"
+    func: "networkx.betweenness_centrality"
+    params:
+      normalized: true
+      weight: "weight"
+    requires_directed: false
+    groups: ["centrality"]
+
+  - name: "all_pairs_shortest_path_length"
+    func: "networkx.all_pairs_shortest_path_length"
+    params: {}
+    requires_directed: false
+    groups: ["shortest_paths"]
+
+  - name: "all_pairs_dijkstra_path_length"
+    func: "networkx.all_pairs_dijkstra_path_length"
+    params:
+      weight: "weight"
+    requires_directed: false
+    groups: ["shortest_paths"]
+
+  - name: "topological_sort"
+    func: "networkx.topological_sort"
+    params: {}
+    requires_directed: true
+    groups: ["dag"]
+
+datasets:
+  - name: "barabasi_albert_1000"
+    source: "networkx"
+    params:
+      generator: "barabasi_albert_graph"
+      n: 1000
+      m: 5
+      seed: 42
+
+  - name: "erdos_renyi_digraph_1000"
+    source: "networkx"
+    params:
+      generator: "gnp_random_graph"
+      n: 1000
+      p: 0.01
+      directed: true
+      seed: 42

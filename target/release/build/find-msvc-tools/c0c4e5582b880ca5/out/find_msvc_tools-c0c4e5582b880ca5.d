@@ -1,0 +1,9 @@
+/home/surikoya/Documents/nx-ultragraph-hyperscale-v32-new/nx-ultragraph-hyperscale/target/release/build/find-msvc-tools/c0c4e5582b880ca5/out/find_msvc_tools-c0c4e5582b880ca5.d: /home/surikoya/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/find-msvc-tools-0.1.18/src/lib.rs /home/surikoya/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/find-msvc-tools-0.1.18/src/find_tools.rs /home/surikoya/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/find-msvc-tools-0.1.18/src/tool.rs
+
+/home/surikoya/Documents/nx-ultragraph-hyperscale-v32-new/nx-ultragraph-hyperscale/target/release/build/find-msvc-tools/c0c4e5582b880ca5/out/libfind_msvc_tools-c0c4e5582b880ca5.rlib: /home/surikoya/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/find-msvc-tools-0.1.18/src/lib.rs /home/surikoya/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/find-msvc-tools-0.1.18/src/find_tools.rs /home/surikoya/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/find-msvc-tools-0.1.18/src/tool.rs
+
+/home/surikoya/Documents/nx-ultragraph-hyperscale-v32-new/nx-ultragraph-hyperscale/target/release/build/find-msvc-tools/c0c4e5582b880ca5/out/libfind_msvc_tools-c0c4e5582b880ca5.rmeta: /home/surikoya/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/find-msvc-tools-0.1.18/src/lib.rs /home/surikoya/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/find-msvc-tools-0.1.18/src/find_tools.rs /home/surikoya/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/find-msvc-tools-0.1.18/src/tool.rs
+
+/home/surikoya/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/find-msvc-tools-0.1.18/src/lib.rs:
+/home/surikoya/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/find-msvc-tools-0.1.18/src/find_tools.rs:
+/home/surikoya/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/find-msvc-tools-0.1.18/src/tool.rs:

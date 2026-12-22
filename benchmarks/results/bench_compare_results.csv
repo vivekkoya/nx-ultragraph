@@ -1,0 +1,17 @@
+graph,vertices,edges,directed,algorithm,parallel_impl,n_jobs,conv_ms,nx_ms,parallel_loky_ms,parallel_threads_ms,ultra_cold_ms,ultra_warm_ms,ultra_numpy_ms,speedup_parallel_loky,speedup_ultra_cold,speedup_ultra_warm,speedup_ultra_numpy
+ER_DiGraph_V500,500,3954,True,apsp_unweighted,nx_parallel,10,2.921,69.515,135.855,99.685,30.528,27.607,5.029,0.51,2.28,2.52,13.82
+ER_DiGraph_V500,500,3954,True,apsp_dijkstra,nx_parallel,10,2.921,411.479,99.079,510.994,41.691,38.77,4.227,4.15,9.87,10.61,97.35
+ER_DiGraph_V500,500,3954,True,betweenness_unweighted,nx_parallel,10,2.921,330.143,486.609,75.737,7.072,4.152,,0.68,46.68,79.52,
+ER_DiGraph_V500,500,3954,True,betweenness_weighted,nx_parallel,10,2.921,864.422,135.615,169.458,11.049,8.128,,6.37,78.24,106.35,
+BA_Graph_V500,500,2475,False,apsp_unweighted,nx_parallel,10,2.732,62.091,430.91,85.308,24.352,21.62,4.852,0.14,2.55,2.87,12.8
+BA_Graph_V500,500,2475,False,apsp_dijkstra,nx_parallel,10,2.732,518.826,114.117,501.558,43.617,40.885,4.661,4.55,11.89,12.69,111.31
+BA_Graph_V500,500,2475,False,betweenness_unweighted,nx_parallel,10,2.732,343.854,481.847,72.31,7.042,4.31,,0.71,48.83,79.78,
+BA_Graph_V500,500,2475,False,betweenness_weighted,nx_parallel,10,2.732,937.382,134.076,144.893,9.575,6.843,,6.99,97.9,136.98,
+ER_DiGraph_V800,800,6381,True,apsp_unweighted,nx_parallel,10,4.248,211.539,454.704,285.494,69.668,65.42,6.992,0.47,3.04,3.23,30.25
+ER_DiGraph_V800,800,6381,True,apsp_dijkstra,nx_parallel,10,4.248,1163.522,252.23,1118.551,111.214,106.966,8.615,4.61,10.46,10.88,135.06
+ER_DiGraph_V800,800,6381,True,betweenness_unweighted,nx_parallel,10,4.248,1006.633,653.287,156.744,11.102,6.853,,1.54,90.68,146.89,
+ER_DiGraph_V800,800,6381,True,betweenness_weighted,nx_parallel,10,4.248,2669.538,456.907,419.122,38.837,34.588,,5.84,68.74,77.18,
+BA_Graph_V800,800,3975,False,apsp_unweighted,nx_parallel,10,5.387,186.492,489.46,218.383,68.556,63.17,32.748,0.38,2.72,2.95,5.69
+BA_Graph_V800,800,3975,False,apsp_dijkstra,nx_parallel,10,5.387,1510.299,342.007,1574.089,129.046,123.659,9.676,4.42,11.7,12.21,156.09
+BA_Graph_V800,800,3975,False,betweenness_unweighted,nx_parallel,10,5.387,1088.722,744.451,215.409,17.425,12.039,,1.46,62.48,90.44,
+BA_Graph_V800,800,3975,False,betweenness_weighted,nx_parallel,10,5.387,2926.1,534.442,456.442,19.388,14.001,,5.48,150.93,208.99,

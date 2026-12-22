@@ -1,0 +1,1220 @@
+{
+  "total": 128,
+  "killed": 122,
+  "timeout": 0,
+  "survived": 6,
+  "score_pct": 95.31,
+  "elapsed_s": 2.42,
+  "jobs": 20,
+  "mode": "fast",
+  "survivors": [
+    {
+      "mutant_id": 9,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 137,
+      "operator": "num_bound",
+      "description": "250 -> 251",
+      "status": "survived",
+      "elapsed_ms": 1888.9
+    },
+    {
+      "mutant_id": 10,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 137,
+      "operator": "num_bound",
+      "description": "250 -> 249",
+      "status": "survived",
+      "elapsed_ms": 1811.3
+    },
+    {
+      "mutant_id": 11,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 138,
+      "operator": "num_bound",
+      "description": "500 -> 501",
+      "status": "survived",
+      "elapsed_ms": 802.1
+    },
+    {
+      "mutant_id": 12,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 138,
+      "operator": "num_bound",
+      "description": "500 -> 499",
+      "status": "survived",
+      "elapsed_ms": 1741.1
+    },
+    {
+      "mutant_id": 13,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 139,
+      "operator": "num_bound",
+      "description": "2500 -> 2501",
+      "status": "survived",
+      "elapsed_ms": 1746.6
+    },
+    {
+      "mutant_id": 14,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 139,
+      "operator": "num_bound",
+      "description": "2500 -> 2499",
+      "status": "survived",
+      "elapsed_ms": 1778.5
+    }
+  ],
+  "results": [
+    {
+      "mutant_id": 1,
+      "rel_path": "python/nx_ultragraph/_info.py",
+      "lineno": 16,
+      "operator": "num_bound",
+      "description": "250 -> 251",
+      "status": "killed",
+      "elapsed_ms": 11.2
+    },
+    {
+      "mutant_id": 2,
+      "rel_path": "python/nx_ultragraph/_info.py",
+      "lineno": 16,
+      "operator": "num_bound",
+      "description": "250 -> 249",
+      "status": "killed",
+      "elapsed_ms": 10.8
+    },
+    {
+      "mutant_id": 3,
+      "rel_path": "python/nx_ultragraph/_info.py",
+      "lineno": 17,
+      "operator": "num_bound",
+      "description": "500 -> 501",
+      "status": "killed",
+      "elapsed_ms": 9.5
+    },
+    {
+      "mutant_id": 4,
+      "rel_path": "python/nx_ultragraph/_info.py",
+      "lineno": 17,
+      "operator": "num_bound",
+      "description": "500 -> 499",
+      "status": "killed",
+      "elapsed_ms": 9.7
+    },
+    {
+      "mutant_id": 5,
+      "rel_path": "python/nx_ultragraph/_info.py",
+      "lineno": 18,
+      "operator": "num_bound",
+      "description": "2500 -> 2501",
+      "status": "killed",
+      "elapsed_ms": 9.0
+    },
+    {
+      "mutant_id": 6,
+      "rel_path": "python/nx_ultragraph/_info.py",
+      "lineno": 18,
+      "operator": "num_bound",
+      "description": "2500 -> 2499",
+      "status": "killed",
+      "elapsed_ms": 9.3
+    },
+    {
+      "mutant_id": 7,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 110,
+      "operator": "cmp_swap",
+      "description": "is -> is not",
+      "status": "killed",
+      "elapsed_ms": 15.9
+    },
+    {
+      "mutant_id": 8,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 121,
+      "operator": "cmp_swap",
+      "description": "== -> !=",
+      "status": "killed",
+      "elapsed_ms": 14.2
+    },
+    {
+      "mutant_id": 9,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 137,
+      "operator": "num_bound",
+      "description": "250 -> 251",
+      "status": "survived",
+      "elapsed_ms": 1888.9
+    },
+    {
+      "mutant_id": 10,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 137,
+      "operator": "num_bound",
+      "description": "250 -> 249",
+      "status": "survived",
+      "elapsed_ms": 1811.3
+    },
+    {
+      "mutant_id": 11,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 138,
+      "operator": "num_bound",
+      "description": "500 -> 501",
+      "status": "survived",
+      "elapsed_ms": 802.1
+    },
+    {
+      "mutant_id": 12,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 138,
+      "operator": "num_bound",
+      "description": "500 -> 499",
+      "status": "survived",
+      "elapsed_ms": 1741.1
+    },
+    {
+      "mutant_id": 13,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 139,
+      "operator": "num_bound",
+      "description": "2500 -> 2501",
+      "status": "survived",
+      "elapsed_ms": 1746.6
+    },
+    {
+      "mutant_id": 14,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 139,
+      "operator": "num_bound",
+      "description": "2500 -> 2499",
+      "status": "survived",
+      "elapsed_ms": 1778.5
+    },
+    {
+      "mutant_id": 15,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 16,
+      "operator": "cmp_swap",
+      "description": "is -> is not",
+      "status": "killed",
+      "elapsed_ms": 89.8
+    },
+    {
+      "mutant_id": 16,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 20,
+      "operator": "num_bound",
+      "description": "3 -> 4",
+      "status": "killed",
+      "elapsed_ms": 135.7
+    },
+    {
+      "mutant_id": 17,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 20,
+      "operator": "num_bound",
+      "description": "3 -> 2",
+      "status": "killed",
+      "elapsed_ms": 91.4
+    },
+    {
+      "mutant_id": 18,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 20,
+      "operator": "num_bound",
+      "description": "4 -> 5",
+      "status": "killed",
+      "elapsed_ms": 38.6
+    },
+    {
+      "mutant_id": 19,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 20,
+      "operator": "num_bound",
+      "description": "4 -> 3",
+      "status": "killed",
+      "elapsed_ms": 96.2
+    },
+    {
+      "mutant_id": 20,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 153,
+      "operator": "cmp_swap",
+      "description": "is -> is not",
+      "status": "killed",
+      "elapsed_ms": 34.3
+    },
+    {
+      "mutant_id": 21,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 192,
+      "operator": "bool_op",
+      "description": "and -> or",
+      "status": "killed",
+      "elapsed_ms": 19.0
+    },
+    {
+      "mutant_id": 22,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 202,
+      "operator": "unary_not",
+      "description": "not x -> bool(x)",
+      "status": "killed",
+      "elapsed_ms": 14.5
+    },
+    {
+      "mutant_id": 23,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 206,
+      "operator": "cmp_swap",
+      "description": "is -> is not",
+      "status": "killed",
+      "elapsed_ms": 14.7
+    },
+    {
+      "mutant_id": 24,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 208,
+      "operator": "bool_op",
+      "description": "and -> or",
+      "status": "killed",
+      "elapsed_ms": 17.7
+    },
+    {
+      "mutant_id": 25,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 211,
+      "operator": "cmp_swap",
+      "description": "in -> not in",
+      "status": "killed",
+      "elapsed_ms": 11.8
+    },
+    {
+      "mutant_id": 26,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 215,
+      "operator": "cmp_swap",
+      "description": "in -> not in",
+      "status": "killed",
+      "elapsed_ms": 19.6
+    },
+    {
+      "mutant_id": 27,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 219,
+      "operator": "cmp_swap",
+      "description": "== -> !=",
+      "status": "killed",
+      "elapsed_ms": 13.2
+    },
+    {
+      "mutant_id": 28,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 222,
+      "operator": "bool_lit",
+      "description": "True -> False",
+      "status": "killed",
+      "elapsed_ms": 15.9
+    },
+    {
+      "mutant_id": 29,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 232,
+      "operator": "cmp_swap",
+      "description": "is -> is not",
+      "status": "killed",
+      "elapsed_ms": 12.6
+    },
+    {
+      "mutant_id": 30,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 239,
+      "operator": "bool_op",
+      "description": "or -> and",
+      "status": "killed",
+      "elapsed_ms": 19.0
+    },
+    {
+      "mutant_id": 31,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 248,
+      "operator": "bool_op",
+      "description": "or -> and",
+      "status": "killed",
+      "elapsed_ms": 37.2
+    },
+    {
+      "mutant_id": 32,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 256,
+      "operator": "bool_op",
+      "description": "and -> or",
+      "status": "killed",
+      "elapsed_ms": 17.0
+    },
+    {
+      "mutant_id": 33,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 261,
+      "operator": "bool_lit",
+      "description": "True -> False",
+      "status": "killed",
+      "elapsed_ms": 50.7
+    },
+    {
+      "mutant_id": 34,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 286,
+      "operator": "unary_not",
+      "description": "not x -> bool(x)",
+      "status": "killed",
+      "elapsed_ms": 10.0
+    },
+    {
+      "mutant_id": 35,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 289,
+      "operator": "cmp_swap",
+      "description": "is -> is not",
+      "status": "killed",
+      "elapsed_ms": 34.9
+    },
+    {
+      "mutant_id": 36,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 295,
+      "operator": "unary_not",
+      "description": "not x -> bool(x)",
+      "status": "killed",
+      "elapsed_ms": 9.9
+    },
+    {
+      "mutant_id": 37,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 308,
+      "operator": "cmp_swap",
+      "description": "is not -> is",
+      "status": "killed",
+      "elapsed_ms": 9.9
+    },
+    {
+      "mutant_id": 38,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 322,
+      "operator": "cmp_swap",
+      "description": "is not -> is",
+      "status": "killed",
+      "elapsed_ms": 17.4
+    },
+    {
+      "mutant_id": 39,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 324,
+      "operator": "cmp_swap",
+      "description": "is not -> is",
+      "status": "killed",
+      "elapsed_ms": 22.5
+    },
+    {
+      "mutant_id": 40,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 337,
+      "operator": "bool_lit",
+      "description": "True -> False",
+      "status": "killed",
+      "elapsed_ms": 10.1
+    },
+    {
+      "mutant_id": 41,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 339,
+      "operator": "bool_lit",
+      "description": "False -> True",
+      "status": "killed",
+      "elapsed_ms": 9.7
+    },
+    {
+      "mutant_id": 42,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 342,
+      "operator": "cmp_swap",
+      "description": "is not -> is",
+      "status": "killed",
+      "elapsed_ms": 10.9
+    },
+    {
+      "mutant_id": 43,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 358,
+      "operator": "cmp_swap",
+      "description": "not in -> in",
+      "status": "killed",
+      "elapsed_ms": 12.4
+    },
+    {
+      "mutant_id": 44,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 361,
+      "operator": "cmp_swap",
+      "description": "is not -> is",
+      "status": "killed",
+      "elapsed_ms": 16.1
+    },
+    {
+      "mutant_id": 45,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 414,
+      "operator": "cmp_swap",
+      "description": "not in -> in",
+      "status": "killed",
+      "elapsed_ms": 12.1
+    },
+    {
+      "mutant_id": 46,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 417,
+      "operator": "cmp_swap",
+      "description": "is not -> is",
+      "status": "killed",
+      "elapsed_ms": 32.2
+    },
+    {
+      "mutant_id": 47,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 167,
+      "operator": "cmp_swap",
+      "description": "is -> is not",
+      "status": "killed",
+      "elapsed_ms": 60.1
+    },
+    {
+      "mutant_id": 48,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 170,
+      "operator": "unary_not",
+      "description": "not x -> bool(x)",
+      "status": "killed",
+      "elapsed_ms": 24.3
+    },
+    {
+      "mutant_id": 49,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 203,
+      "operator": "bool_lit",
+      "description": "False -> True",
+      "status": "killed",
+      "elapsed_ms": 12.8
+    },
+    {
+      "mutant_id": 50,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 207,
+      "operator": "bool_lit",
+      "description": "False -> True",
+      "status": "killed",
+      "elapsed_ms": 32.1
+    },
+    {
+      "mutant_id": 51,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 216,
+      "operator": "cmp_swap",
+      "description": "is not -> is",
+      "status": "killed",
+      "elapsed_ms": 28.6
+    },
+    {
+      "mutant_id": 52,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 220,
+      "operator": "cmp_swap",
+      "description": "is not -> is",
+      "status": "killed",
+      "elapsed_ms": 11.8
+    },
+    {
+      "mutant_id": 53,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 229,
+      "operator": "bool_lit",
+      "description": "True -> False",
+      "status": "killed",
+      "elapsed_ms": 22.1
+    },
+    {
+      "mutant_id": 54,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 230,
+      "operator": "bool_lit",
+      "description": "False -> True",
+      "status": "killed",
+      "elapsed_ms": 29.1
+    },
+    {
+      "mutant_id": 55,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 231,
+      "operator": "bool_lit",
+      "description": "True -> False",
+      "status": "killed",
+      "elapsed_ms": 20.3
+    },
+    {
+      "mutant_id": 56,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 233,
+      "operator": "bool_lit",
+      "description": "False -> True",
+      "status": "killed",
+      "elapsed_ms": 9.9
+    },
+    {
+      "mutant_id": 57,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 239,
+      "operator": "cmp_swap",
+      "description": "in -> not in",
+      "status": "killed",
+      "elapsed_ms": 18.0
+    },
+    {
+      "mutant_id": 58,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 240,
+      "operator": "bool_op",
+      "description": "and -> or",
+      "status": "killed",
+      "elapsed_ms": 13.3
+    },
+    {
+      "mutant_id": 59,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 248,
+      "operator": "cmp_swap",
+      "description": "in -> not in",
+      "status": "killed",
+      "elapsed_ms": 15.0
+    },
+    {
+      "mutant_id": 60,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 248,
+      "operator": "unary_not",
+      "description": "not x -> bool(x)",
+      "status": "killed",
+      "elapsed_ms": 26.9
+    },
+    {
+      "mutant_id": 61,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 249,
+      "operator": "bool_op",
+      "description": "and -> or",
+      "status": "killed",
+      "elapsed_ms": 33.2
+    },
+    {
+      "mutant_id": 62,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 254,
+      "operator": "bool_lit",
+      "description": "True -> False",
+      "status": "killed",
+      "elapsed_ms": 17.5
+    },
+    {
+      "mutant_id": 63,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 256,
+      "operator": "cmp_swap",
+      "description": "< -> <=",
+      "status": "killed",
+      "elapsed_ms": 30.1
+    },
+    {
+      "mutant_id": 64,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 256,
+      "operator": "cmp_swap",
+      "description": "< -> >=",
+      "status": "killed",
+      "elapsed_ms": 17.7
+    },
+    {
+      "mutant_id": 65,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 256,
+      "operator": "cmp_swap",
+      "description": "< -> <=",
+      "status": "killed",
+      "elapsed_ms": 38.7
+    },
+    {
+      "mutant_id": 66,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 256,
+      "operator": "cmp_swap",
+      "description": "< -> >=",
+      "status": "killed",
+      "elapsed_ms": 14.1
+    },
+    {
+      "mutant_id": 67,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 279,
+      "operator": "cmp_swap",
+      "description": "in -> not in",
+      "status": "killed",
+      "elapsed_ms": 60.7
+    },
+    {
+      "mutant_id": 68,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 296,
+      "operator": "bool_lit",
+      "description": "False -> True",
+      "status": "killed",
+      "elapsed_ms": 11.0
+    },
+    {
+      "mutant_id": 69,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 297,
+      "operator": "cmp_swap",
+      "description": "is not -> is",
+      "status": "killed",
+      "elapsed_ms": 14.9
+    },
+    {
+      "mutant_id": 70,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 363,
+      "operator": "bool_op",
+      "description": "and -> or",
+      "status": "killed",
+      "elapsed_ms": 9.2
+    },
+    {
+      "mutant_id": 71,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 373,
+      "operator": "bool_op",
+      "description": "and -> or",
+      "status": "killed",
+      "elapsed_ms": 14.4
+    },
+    {
+      "mutant_id": 72,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 378,
+      "operator": "bool_op",
+      "description": "and -> or",
+      "status": "killed",
+      "elapsed_ms": 11.3
+    },
+    {
+      "mutant_id": 73,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 383,
+      "operator": "cmp_swap",
+      "description": ">= -> >",
+      "status": "killed",
+      "elapsed_ms": 15.1
+    },
+    {
+      "mutant_id": 74,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 383,
+      "operator": "cmp_swap",
+      "description": ">= -> <",
+      "status": "killed",
+      "elapsed_ms": 28.9
+    },
+    {
+      "mutant_id": 75,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 419,
+      "operator": "bool_op",
+      "description": "and -> or",
+      "status": "killed",
+      "elapsed_ms": 11.3
+    },
+    {
+      "mutant_id": 76,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 430,
+      "operator": "bool_op",
+      "description": "and -> or",
+      "status": "killed",
+      "elapsed_ms": 33.7
+    },
+    {
+      "mutant_id": 77,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 435,
+      "operator": "bool_op",
+      "description": "and -> or",
+      "status": "killed",
+      "elapsed_ms": 15.2
+    },
+    {
+      "mutant_id": 78,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 173,
+      "operator": "cmp_swap",
+      "description": "is -> is not",
+      "status": "killed",
+      "elapsed_ms": 29.5
+    },
+    {
+      "mutant_id": 79,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 240,
+      "operator": "cmp_swap",
+      "description": "in -> not in",
+      "status": "killed",
+      "elapsed_ms": 19.8
+    },
+    {
+      "mutant_id": 80,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 242,
+      "operator": "bool_op",
+      "description": "or -> and",
+      "status": "killed",
+      "elapsed_ms": 21.6
+    },
+    {
+      "mutant_id": 81,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 249,
+      "operator": "cmp_swap",
+      "description": "< -> <=",
+      "status": "killed",
+      "elapsed_ms": 17.6
+    },
+    {
+      "mutant_id": 82,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 249,
+      "operator": "cmp_swap",
+      "description": "< -> >=",
+      "status": "killed",
+      "elapsed_ms": 15.8
+    },
+    {
+      "mutant_id": 83,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 249,
+      "operator": "cmp_swap",
+      "description": "< -> <=",
+      "status": "killed",
+      "elapsed_ms": 22.5
+    },
+    {
+      "mutant_id": 84,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 249,
+      "operator": "cmp_swap",
+      "description": "< -> >=",
+      "status": "killed",
+      "elapsed_ms": 31.3
+    },
+    {
+      "mutant_id": 85,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 302,
+      "operator": "cmp_swap",
+      "description": "is not -> is",
+      "status": "killed",
+      "elapsed_ms": 28.8
+    },
+    {
+      "mutant_id": 86,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 346,
+      "operator": "cmp_swap",
+      "description": "is not -> is",
+      "status": "killed",
+      "elapsed_ms": 14.6
+    },
+    {
+      "mutant_id": 87,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 363,
+      "operator": "cmp_swap",
+      "description": "is not -> is",
+      "status": "killed",
+      "elapsed_ms": 14.3
+    },
+    {
+      "mutant_id": 88,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 363,
+      "operator": "cmp_swap",
+      "description": "is not -> is",
+      "status": "killed",
+      "elapsed_ms": 15.0
+    },
+    {
+      "mutant_id": 89,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 364,
+      "operator": "unary_not",
+      "description": "not x -> bool(x)",
+      "status": "killed",
+      "elapsed_ms": 24.8
+    },
+    {
+      "mutant_id": 90,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 369,
+      "operator": "cmp_swap",
+      "description": "is -> is not",
+      "status": "killed",
+      "elapsed_ms": 15.1
+    },
+    {
+      "mutant_id": 91,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 373,
+      "operator": "cmp_swap",
+      "description": "is not -> is",
+      "status": "killed",
+      "elapsed_ms": 15.1
+    },
+    {
+      "mutant_id": 92,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 373,
+      "operator": "cmp_swap",
+      "description": "is -> is not",
+      "status": "killed",
+      "elapsed_ms": 27.7
+    },
+    {
+      "mutant_id": 93,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 378,
+      "operator": "cmp_swap",
+      "description": "is -> is not",
+      "status": "killed",
+      "elapsed_ms": 15.6
+    },
+    {
+      "mutant_id": 94,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 378,
+      "operator": "cmp_swap",
+      "description": "is not -> is",
+      "status": "killed",
+      "elapsed_ms": 15.9
+    },
+    {
+      "mutant_id": 95,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 402,
+      "operator": "cmp_swap",
+      "description": "in -> not in",
+      "status": "killed",
+      "elapsed_ms": 21.3
+    },
+    {
+      "mutant_id": 96,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 419,
+      "operator": "cmp_swap",
+      "description": "is not -> is",
+      "status": "killed",
+      "elapsed_ms": 15.6
+    },
+    {
+      "mutant_id": 97,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 419,
+      "operator": "cmp_swap",
+      "description": "is not -> is",
+      "status": "killed",
+      "elapsed_ms": 22.6
+    },
+    {
+      "mutant_id": 98,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 420,
+      "operator": "unary_not",
+      "description": "not x -> bool(x)",
+      "status": "killed",
+      "elapsed_ms": 13.5
+    },
+    {
+      "mutant_id": 99,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 426,
+      "operator": "cmp_swap",
+      "description": "is -> is not",
+      "status": "killed",
+      "elapsed_ms": 16.7
+    },
+    {
+      "mutant_id": 100,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 430,
+      "operator": "cmp_swap",
+      "description": "is not -> is",
+      "status": "killed",
+      "elapsed_ms": 17.7
+    },
+    {
+      "mutant_id": 101,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 430,
+      "operator": "cmp_swap",
+      "description": "is -> is not",
+      "status": "killed",
+      "elapsed_ms": 17.8
+    },
+    {
+      "mutant_id": 102,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 435,
+      "operator": "cmp_swap",
+      "description": "is -> is not",
+      "status": "killed",
+      "elapsed_ms": 15.8
+    },
+    {
+      "mutant_id": 103,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 435,
+      "operator": "cmp_swap",
+      "description": "is not -> is",
+      "status": "killed",
+      "elapsed_ms": 15.9
+    },
+    {
+      "mutant_id": 104,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 452,
+      "operator": "cmp_swap",
+      "description": "in -> not in",
+      "status": "killed",
+      "elapsed_ms": 15.0
+    },
+    {
+      "mutant_id": 105,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 19,
+      "operator": "num_bound",
+      "description": "2 -> 3",
+      "status": "killed",
+      "elapsed_ms": 14.5
+    },
+    {
+      "mutant_id": 106,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 19,
+      "operator": "num_bound",
+      "description": "2 -> 1",
+      "status": "killed",
+      "elapsed_ms": 33.3
+    },
+    {
+      "mutant_id": 107,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 242,
+      "operator": "cmp_swap",
+      "description": "is -> is not",
+      "status": "killed",
+      "elapsed_ms": 20.8
+    },
+    {
+      "mutant_id": 108,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 243,
+      "operator": "cmp_swap",
+      "description": "is -> is not",
+      "status": "killed",
+      "elapsed_ms": 23.0
+    },
+    {
+      "mutant_id": 109,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 244,
+      "operator": "cmp_swap",
+      "description": "is not -> is",
+      "status": "killed",
+      "elapsed_ms": 22.0
+    },
+    {
+      "mutant_id": 110,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 383,
+      "operator": "num_bound",
+      "description": "3 -> 4",
+      "status": "killed",
+      "elapsed_ms": 33.7
+    },
+    {
+      "mutant_id": 111,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 383,
+      "operator": "num_bound",
+      "description": "3 -> 2",
+      "status": "killed",
+      "elapsed_ms": 16.4
+    },
+    {
+      "mutant_id": 112,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 383,
+      "operator": "num_bound",
+      "description": "5 -> 6",
+      "status": "killed",
+      "elapsed_ms": 15.4
+    },
+    {
+      "mutant_id": 113,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 383,
+      "operator": "num_bound",
+      "description": "5 -> 4",
+      "status": "killed",
+      "elapsed_ms": 15.3
+    },
+    {
+      "mutant_id": 114,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 422,
+      "operator": "cmp_swap",
+      "description": "is -> is not",
+      "status": "killed",
+      "elapsed_ms": 15.8
+    },
+    {
+      "mutant_id": 115,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 166,
+      "operator": "bool_op",
+      "description": "or -> and",
+      "status": "killed",
+      "elapsed_ms": 32.3
+    },
+    {
+      "mutant_id": 116,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 368,
+      "operator": "cmp_swap",
+      "description": "is -> is not",
+      "status": "killed",
+      "elapsed_ms": 15.7
+    },
+    {
+      "mutant_id": 117,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 375,
+      "operator": "bool_lit",
+      "description": "False -> True",
+      "status": "killed",
+      "elapsed_ms": 15.7
+    },
+    {
+      "mutant_id": 118,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 380,
+      "operator": "bool_lit",
+      "description": "True -> False",
+      "status": "killed",
+      "elapsed_ms": 15.9
+    },
+    {
+      "mutant_id": 119,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 396,
+      "operator": "bool_lit",
+      "description": "False -> True",
+      "status": "killed",
+      "elapsed_ms": 16.6
+    },
+    {
+      "mutant_id": 120,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 432,
+      "operator": "bool_lit",
+      "description": "False -> True",
+      "status": "killed",
+      "elapsed_ms": 16.5
+    },
+    {
+      "mutant_id": 121,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 437,
+      "operator": "bool_lit",
+      "description": "True -> False",
+      "status": "killed",
+      "elapsed_ms": 16.2
+    },
+    {
+      "mutant_id": 122,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 314,
+      "operator": "bool_lit",
+      "description": "False -> True",
+      "status": "killed",
+      "elapsed_ms": 16.0
+    },
+    {
+      "mutant_id": 123,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 314,
+      "operator": "bool_lit",
+      "description": "False -> True",
+      "status": "killed",
+      "elapsed_ms": 15.5
+    },
+    {
+      "mutant_id": 124,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 329,
+      "operator": "bool_lit",
+      "description": "False -> True",
+      "status": "killed",
+      "elapsed_ms": 15.6
+    },
+    {
+      "mutant_id": 125,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 444,
+      "operator": "bool_lit",
+      "description": "False -> True",
+      "status": "killed",
+      "elapsed_ms": 15.6
+    },
+    {
+      "mutant_id": 126,
+      "rel_path": "python/nx_ultragraph/interface.py",
+      "lineno": 388,
+      "operator": "bool_lit",
+      "description": "False -> True",
+      "status": "killed",
+      "elapsed_ms": 15.5
+    },
+    {
+      "mutant_id": 127,
+      "rel_path": "python/nx_ultragraph/proxy.py",
+      "lineno": 16,
+      "operator": "bool_lit",
+      "description": "True -> False",
+      "status": "killed",
+      "elapsed_ms": 17.5
+    },
+    {
+      "mutant_id": 128,
+      "rel_path": "python/nx_ultragraph/proxy.py",
+      "lineno": 24,
+      "operator": "bool_lit",
+      "description": "False -> True",
+      "status": "killed",
+      "elapsed_ms": 17.0
+    }
+  ]
+}
