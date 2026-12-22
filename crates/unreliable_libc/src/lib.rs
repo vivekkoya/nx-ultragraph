@@ -3,11 +3,15 @@
 //! short writes, `EINTR`, `ENOSPC`, and `EIO` into unmodified Rust + Python binaries.
 //! Updated for Rust 2024 Edition (`#[unsafe(no_mangle)]` & explicit `unsafe` blocks).
 
+#[cfg(any(target_os = "linux", target_os = "macos"))]
 use std::sync::atomic::{AtomicU64, Ordering};
+#[cfg(any(target_os = "linux", target_os = "macos"))]
 use libc::{c_int, c_void, off_t, size_t, ssize_t};
 
+#[cfg(any(target_os = "linux", target_os = "macos"))]
 static CALL_COUNTER: AtomicU64 = AtomicU64::new(0);
 
+#[cfg(any(target_os = "linux", target_os = "macos"))]
 fn should_inject(modulus: u64) -> bool {
     let n = CALL_COUNTER.fetch_add(1, Ordering::Relaxed);
     modulus > 0 && (n % modulus == modulus - 1)
@@ -29,9 +33,7 @@ unsafe fn set_errno(val: c_int) {
     }
 }
 
-#[cfg(not(any(target_os = "linux", target_os = "macos")))]
-unsafe fn set_errno(_val: c_int) {}
-
+#[cfg(any(target_os = "linux", target_os = "macos"))]
 unsafe fn intercept_pwrite(
     sym_name: &[u8],
     fd: c_int,
@@ -65,6 +67,7 @@ unsafe fn intercept_pwrite(
     unsafe { real_fn(fd, buf, count, offset) }
 }
 
+#[cfg(any(target_os = "linux", target_os = "macos"))]
 unsafe fn intercept_pread(
     sym_name: &[u8],
     fd: c_int,
@@ -117,6 +120,7 @@ pub unsafe extern "C" fn pread64(
     unsafe { intercept_pread(b"pread64\0", fd, buf, count, offset) }
 }
 
+#[cfg(any(target_os = "linux", target_os = "macos"))]
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn pwrite(
     fd: c_int,
@@ -128,6 +132,7 @@ pub unsafe extern "C" fn pwrite(
     unsafe { intercept_pwrite(b"pwrite\0", fd, buf, count, offset) }
 }
 
+#[cfg(any(target_os = "linux", target_os = "macos"))]
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn pread(
     fd: c_int,
@@ -139,6 +144,7 @@ pub unsafe extern "C" fn pread(
     unsafe { intercept_pread(b"pread\0", fd, buf, count, offset) }
 }
 
+#[cfg(any(target_os = "linux", target_os = "macos"))]
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn fsync(fd: c_int) -> c_int {
     // SAFETY: Resolves underlying libc `fsync` symbol matching `extern "C" fn(c_int) -> c_int`.
