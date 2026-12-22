@@ -9,17 +9,17 @@
  *)
 EXTENDS Naturals, FiniteSets
 
-CONSTANT MaxEpoch
+CONSTANT MaxEpoch, Empty, Corrupt, NoVolatile
 
 VARIABLES
     liveEpoch,          \* Current MVCC epoch visible to readers
     activeRegion,       \* Active NVMe half in {0, 1} holding committed base tiles
     liveLogicalVer,     \* Latest committed logical graph version (base + delta)
     baseLogicalVer,     \* Logical graph version materialized in activeRegion tiles
-    primaryDurable,     \* Function [0..1 -> {"Empty", "Corrupt", ver}]
-    primaryVolatile,    \* Function [0..1 -> {"None", "Corrupt", ver}]
-    mirrorDurable,      \* Function [0..1 -> {"Empty", "Corrupt", ver}]
-    mirrorVolatile,     \* Function [0..1 -> {"None", "Corrupt", ver}]
+    primaryDurable,     \* Function [0..1 -> {Corrupt, Empty, ver>=0}]
+    primaryVolatile,    \* Function [0..1 -> {Corrupt, NoVolatile, ver>=0}]
+    mirrorDurable,      \* Function [0..1 -> {Corrupt, Empty, ver>=0}]
+    mirrorVolatile,     \* Function [0..1 -> {Corrupt, NoVolatile, ver>=0}]
     compacting,         \* "Idle" | "WritingPrimary" | "WritingMirror" | "ReadyToPublish"
     targetRegion,       \* Region targeted by current compaction (always 1 - activeRegion)
     targetVer,          \* Logical version snapshot captured at compaction start
@@ -32,20 +32,20 @@ vars == <<liveEpoch, activeRegion, liveLogicalVer, baseLogicalVer,
 Regions == {0, 1}
 
 VisiblePrimary(r) ==
-    IF primaryVolatile[r] /= "None" THEN primaryVolatile[r] ELSE primaryDurable[r]
+    IF primaryVolatile[r] /= NoVolatile THEN primaryVolatile[r] ELSE primaryDurable[r]
 
 VisibleMirror(r) ==
-    IF mirrorVolatile[r] /= "None" THEN mirrorVolatile[r] ELSE mirrorDurable[r]
+    IF mirrorVolatile[r] /= NoVolatile THEN mirrorVolatile[r] ELSE mirrorDurable[r]
 
 Init ==
     /\ liveEpoch = 0
     /\ activeRegion = 0
     /\ liveLogicalVer = 0
     /\ baseLogicalVer = 0
-    /\ primaryDurable = [r \in Regions |-> IF r = 0 THEN 0 ELSE "Empty"]
-    /\ primaryVolatile = [r \in Regions |-> "None"]
-    /\ mirrorDurable = [r \in Regions |-> IF r = 0 THEN 0 ELSE "Empty"]
-    /\ mirrorVolatile = [r \in Regions |-> "None"]
+    /\ primaryDurable = [r \in Regions |-> IF r = 0 THEN 0 ELSE Empty]
+    /\ primaryVolatile = [r \in Regions |-> NoVolatile]
+    /\ mirrorDurable = [r \in Regions |-> IF r = 0 THEN 0 ELSE Empty]
+    /\ mirrorVolatile = [r \in Regions |-> NoVolatile]
     /\ compacting = "Idle"
     /\ targetRegion = 1
     /\ targetVer = 0
@@ -77,7 +77,7 @@ WritePrimaryOk ==
 
 WritePrimaryEIO ==
     /\ compacting = "WritingPrimary"
-    /\ primaryVolatile' = [primaryVolatile EXCEPT ![targetRegion] = "Corrupt"]
+    /\ primaryVolatile' = [primaryVolatile EXCEPT ![targetRegion] = Corrupt]
     /\ compacting' = "Idle"
     /\ UNCHANGED <<liveEpoch, activeRegion, liveLogicalVer, baseLogicalVer,
                    primaryDurable, mirrorDurable, mirrorVolatile, targetRegion, targetVer, bitrotUsed>>
@@ -93,8 +93,8 @@ FsyncAndPublishOk ==
     /\ compacting = "ReadyToPublish"
     /\ primaryDurable' = [r \in Regions |-> VisiblePrimary(r)]
     /\ mirrorDurable' = [r \in Regions |-> VisibleMirror(r)]
-    /\ primaryVolatile' = [r \in Regions |-> "None"]
-    /\ mirrorVolatile' = [r \in Regions |-> "None"]
+    /\ primaryVolatile' = [r \in Regions |-> NoVolatile]
+    /\ mirrorVolatile' = [r \in Regions |-> NoVolatile]
     /\ liveEpoch' = liveEpoch + 1
     /\ activeRegion' = targetRegion
     /\ baseLogicalVer' = targetVer
@@ -104,8 +104,8 @@ FsyncAndPublishOk ==
 FsyncPhantomPrimary ==
     /\ compacting = "ReadyToPublish"
     /\ mirrorDurable' = [r \in Regions |-> VisibleMirror(r)]
-    /\ primaryVolatile' = [r \in Regions |-> "None"]
-    /\ mirrorVolatile' = [r \in Regions |-> "None"]
+    /\ primaryVolatile' = [r \in Regions |-> NoVolatile]
+    /\ mirrorVolatile' = [r \in Regions |-> NoVolatile]
     /\ liveEpoch' = liveEpoch + 1
     /\ activeRegion' = targetRegion
     /\ baseLogicalVer' = targetVer
@@ -113,18 +113,18 @@ FsyncPhantomPrimary ==
     /\ UNCHANGED <<liveLogicalVer, primaryDurable, targetRegion, targetVer, bitrotUsed>>
 
 PowerLossDropCrash ==
-    /\ primaryVolatile' = [r \in Regions |-> "None"]
-    /\ mirrorVolatile' = [r \in Regions |-> "None"]
+    /\ primaryVolatile' = [r \in Regions |-> NoVolatile]
+    /\ mirrorVolatile' = [r \in Regions |-> NoVolatile]
     /\ compacting' = "Idle"
     /\ UNCHANGED <<liveEpoch, activeRegion, liveLogicalVer, baseLogicalVer,
                    primaryDurable, mirrorDurable, targetRegion, targetVer, bitrotUsed>>
 
 PowerLossTornPrimaryCrash ==
     /\ \E r \in Regions :
-        /\ primaryVolatile[r] /= "None"
-        /\ primaryDurable' = [primaryDurable EXCEPT ![r] = "Corrupt"]
-        /\ primaryVolatile' = [x \in Regions |-> "None"]
-        /\ mirrorVolatile' = [x \in Regions |-> "None"]
+        /\ primaryVolatile[r] /= NoVolatile
+        /\ primaryDurable' = [primaryDurable EXCEPT ![r] = Corrupt]
+        /\ primaryVolatile' = [x \in Regions |-> NoVolatile]
+        /\ mirrorVolatile' = [x \in Regions |-> NoVolatile]
         /\ compacting' = "Idle"
         /\ UNCHANGED <<liveEpoch, activeRegion, liveLogicalVer, baseLogicalVer,
                        mirrorDurable, targetRegion, targetVer, bitrotUsed>>
@@ -132,7 +132,7 @@ PowerLossTornPrimaryCrash ==
 PrimaryBitRot ==
     /\ bitrotUsed = FALSE
     /\ mirrorDurable[activeRegion] = baseLogicalVer
-    /\ primaryDurable' = [primaryDurable EXCEPT ![activeRegion] = "Corrupt"]
+    /\ primaryDurable' = [primaryDurable EXCEPT ![activeRegion] = Corrupt]
     /\ bitrotUsed' = TRUE
     /\ UNCHANGED <<liveEpoch, activeRegion, liveLogicalVer, baseLogicalVer,
                    primaryVolatile, mirrorDurable, mirrorVolatile,
@@ -158,8 +158,10 @@ RegionIsolationInvariant ==
     compacting /= "Idle" => targetRegion /= activeRegion
 
 ReadableDurabilityInvariant ==
-    \/ VisiblePrimary(activeRegion) = baseLogicalVer
-    \/ VisibleMirror(activeRegion) = baseLogicalVer
+    \/ /\ VisiblePrimary(activeRegion) \in 0..MaxEpoch
+       /\ VisiblePrimary(activeRegion) = baseLogicalVer
+    \/ /\ VisibleMirror(activeRegion) \in 0..MaxEpoch
+       /\ VisibleMirror(activeRegion) = baseLogicalVer
 
 VersionMonotonicityInvariant ==
     baseLogicalVer <= liveLogicalVer
