@@ -1,0 +1,103 @@
+name: Conformance, Verification, Formalization & Mutation Suite
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  schedule:
+    # Weekly upstream NetworkX main compatibility & Chaos DST campaign
+    - cron: "0 6 * * 1"
+
+jobs:
+  rust-verification-and-formal:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-14]
+    runs-on: ${{ matrix.os }}
+    env:
+      RUSTFLAGS: "-D warnings"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@1.100.1
+      - name: Rust 1.100.1 (Edition 2024) unit, integration, exhaustive formal BFS & zero-alloc tests
+        run: cargo test --workspace --all-targets
+      - name: VOPR + FDB BUGGIFY + Turso Whopper DST (Fast + ScaleGrowth)
+        run: |
+          cargo run --release -p hyper_dst --features dst --bin vopr_runner -- --mode fast --seeds 500
+          cargo run --release -p hyper_dst --features dst --bin vopr_runner -- --mode scale-growth --seeds 100
+      - name: Static Zero-Allocation Stress Harness (0 runtime allocs enforced)
+        run: cargo run --release -p hyper_static_stress --bin static_stress -- --profile quick
+
+  networkx-conformance-matrix:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-14]
+        python-version: ["3.11", "3.12", "3.13", "3.14"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@1.100.1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Build wheel via Maturin & run comprehensive + upstream NX conformance
+        run: |
+          python -m venv .venv
+          .venv/bin/pip install "maturin>=1.7,<2.0" "networkx>=3.4" "numpy>=1.26" "scipy>=1.13" "pytest>=8.0"
+          VIRTUAL_ENV="$PWD/.venv" .venv/bin/maturin develop --release
+          .venv/bin/pytest tests/test_nx_backend.py tests/test_nx_conformance.py tests/test_mutation_killers_py.py -v
+          NETWORKX_TEST_BACKEND=ultragraph NETWORKX_FALLBACK_TO_NX=1 \
+            .venv/bin/pytest --pyargs \
+            networkx.algorithms.tests.test_dag \
+            networkx.algorithms.shortest_paths.tests.test_generic \
+            networkx.algorithms.centrality.tests.test_betweenness_centrality \
+            -k "topological_sort or is_directed_acyclic_graph or shortest_path or has_path or betweenness_centrality" -v
+
+  formal-tla-and-kani:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@1.100.1
+      - name: Verify TLA+ specifications with TLC
+        run: |
+          curl -sSL -o tla2tools.jar https://github.com/tlaplus/tlaplus/releases/latest/download/tla2tools.jar
+          java -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -workers auto -config tests/specs/tla/HyperMvccCow.cfg tests/specs/tla/HyperMvccCow.tla
+          java -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -workers auto -config tests/specs/tla/StaticZeroAllocProtocol.cfg tests/specs/tla/StaticZeroAllocProtocol.tla
+          java -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -workers auto -config tests/specs/tla/LsmTieredCow.cfg tests/specs/tla/LsmTieredCow.tla
+          java -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -workers auto -config tests/specs/tla/VmCacheOlc.cfg tests/specs/tla/VmCacheOlc.tla
+          java -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -workers auto -config tests/specs/tla/PureTpcSpscMesh.cfg tests/specs/tla/PureTpcSpscMesh.tla
+      - name: Run Kani bounded model checker
+        run: |
+          cargo install --locked kani-verifier
+          cargo kani setup
+          cargo kani -p hyper_engine
+          cargo kani -p hyper_static_stress
+
+  mutation-testing-rust:
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@1.100.1
+      - name: Parallel sharded Rust mutation testing (shard ${{ matrix.shard }}/4)
+        run: |
+          cargo install --locked cargo-mutants
+          cargo mutants --jobs 2 --shard ${{ matrix.shard }}/4 --in-place=false \
+            -p hyper_engine -p hyper_jepsen -p hyper_static_stress
+
+  mutation-testing-python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - name: Parallel Python AST mutation testing (100% score target)
+        run: |
+          python -m pip install "networkx>=3.4" "numpy>=1.26" "pytest>=8.0"
+          python scripts/parallel_mutants_py.py --jobs 4 --mode fast --min-score 95.0
