@@ -26,6 +26,3 @@ make test-formal-tla                    # TLC verification of all 5 TLA+ specs i
 make test-formal-kani                   # Kani symbolic proofs (15 harnesses) across hyper_engine & hyper_static_stress
 make bench-compare                      # Vanilla NetworkX vs. nx-parallel vs. nx-ultragraph
 ```
-# nx-ultragraph
-# nx-ultragraph
-# nx-ultragraph
