@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-14]
+        os: [ubuntu-latest, macos-14, windows-latest]
     runs-on: ${{ matrix.os }}
     env:
       RUSTFLAGS: "-D warnings"
@@ -33,7 +33,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-14]
+        os: [ubuntu-latest, macos-14, windows-latest]
         python-version: ["3.11", "3.12", "3.13", "3.14"]
     runs-on: ${{ matrix.os }}
     steps:
@@ -43,13 +43,19 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
       - name: Build wheel via Maturin & run comprehensive + upstream NX conformance
+        shell: bash
         run: |
           python -m venv .venv
-          .venv/bin/pip install "maturin>=1.7,<2.0" "networkx>=3.4" "numpy>=1.26" "scipy>=1.13" "pytest>=8.0"
-          VIRTUAL_ENV="$PWD/.venv" .venv/bin/maturin develop --release
-          .venv/bin/pytest tests/test_nx_backend.py tests/test_nx_conformance.py tests/test_mutation_killers_py.py -v
+          if [[ "$RUNNER_OS" == "Windows" ]]; then
+            VENV_PY="$PWD/.venv/Scripts/python.exe"
+          else
+            VENV_PY="$PWD/.venv/bin/python"
+          fi
+          "$VENV_PY" -m pip install "maturin>=1.7,<2.0" "networkx>=3.4" "numpy>=1.26" "scipy>=1.13" "pytest>=8.0"
+          VIRTUAL_ENV="$PWD/.venv" "$VENV_PY" -m maturin develop --release
+          "$VENV_PY" -m pytest tests/test_nx_backend.py tests/test_nx_conformance.py tests/test_mutation_killers_py.py -v
           NETWORKX_TEST_BACKEND=ultragraph NETWORKX_FALLBACK_TO_NX=1 \
-            .venv/bin/pytest --pyargs \
+            "$VENV_PY" -m pytest --pyargs \
             networkx.algorithms.tests.test_dag \
             networkx.algorithms.shortest_paths.tests.test_generic \
             networkx.algorithms.centrality.tests.test_betweenness_centrality \
@@ -87,7 +93,7 @@ jobs:
       - name: Parallel sharded Rust mutation testing (shard ${{ matrix.shard }}/4)
         run: |
           cargo install --locked cargo-mutants
-          cargo mutants --jobs 2 --shard ${{ matrix.shard }}/4 --in-place=false \
+          cargo mutants --jobs 2 --shard ${{ matrix.shard }}/4 \
             -p hyper_engine -p hyper_jepsen -p hyper_static_stress
 
   mutation-testing-python:
